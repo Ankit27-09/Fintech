@@ -1,5 +1,4 @@
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
 import { CorsOptions } from 'cors';
 
 /**
@@ -37,52 +36,7 @@ export const helmetConfig = helmet({
 });
 
 /**
- * Rate Limiting Configuration
- * Protects against brute-force and DoS attacks
- */
-export const generalRateLimit = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-  message: {
-    error: 'Too many requests from this IP, please try again later.',
-    retryAfter: '15 minutes',
-  },
-  standardHeaders: true, 
-  legacyHeaders: false,
-  handler: (req, res) => {
-    res.status(429).json({
-      error: 'Rate limit exceeded',
-      message: 'Too many requests from this IP, please try again later.',
-      retryAfter: '15 minutes',
-    });
-  },
-});
-
-/**
- * Stricter rate limiting for authentication endpoints
- */
-export const authRateLimit = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 5, 
-  message: {
-    error: 'Too many authentication attempts, please try again later.',
-    retryAfter: '15 minutes',
-  },
-  standardHeaders: true,
-  legacyHeaders: false,
-  skipSuccessfulRequests: true, 
-  handler: (req, res) => {
-    res.status(429).json({
-      error: 'Authentication rate limit exceeded',
-      message: 'Too many authentication attempts from this IP, please try again later.',
-      retryAfter: '15 minutes',
-    });
-  },
-});
-
-/**
  * CORS Configuration
- * Restricts cross-origin requests to authorized domains
  */
 export const getCorsConfig = (): CorsOptions => {
 
@@ -113,7 +67,7 @@ export const getCorsConfig = (): CorsOptions => {
       'Authorization',
       'Cache-Control',
     ],
-    exposedHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset'],
+    exposedHeaders: [],
     maxAge: 86400,
   };
 };

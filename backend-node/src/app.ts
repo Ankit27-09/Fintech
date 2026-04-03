@@ -9,8 +9,6 @@ import passport from 'passport';
 import passportConfig from './config/passport';
 import {
   helmetConfig,
-  generalRateLimit,
-  authRateLimit,
   getCorsConfig,
   additionalSecurityHeaders,
 } from './config/security';
@@ -32,7 +30,6 @@ const io = new Server(server, {
 
 app.use(helmetConfig);
 app.use(additionalSecurityHeaders);
-app.use(generalRateLimit);
 
 app.use(cors(getCorsConfig()));
 
@@ -48,7 +45,7 @@ app.get('/', (req: Request, res: Response) => {
   });
 });
 
-app.use('/api/v1/auth', authRateLimit, authRouter);
+app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/news', newsRouter);
 app.use('/api/v1/financechatbot', getChatbotResponse);
 app.use(globalErrorHandler);
