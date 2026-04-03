@@ -1,0 +1,5 @@
+
+> client@0.0.0 build
+> tsc -b && vite build
+
+src/components/StockWatchlist/StockWatchlist.tsx(31,18): error TS2307: Cannot find module 'papaparse' or its corresponding type declarations.

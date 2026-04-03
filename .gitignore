@@ -1,0 +1,26 @@
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# Env
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# VSCode
+.vscode/
+
+# Build
+dist/
+build/
+
+# IMPORTANT: Ignore system paths
+$RECYCLE.BIN/

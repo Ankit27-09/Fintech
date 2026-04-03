@@ -1,0 +1,9 @@
+
+> client@0.0.0 build
+> tsc -b && vite build
+
+src/api/stockService.ts(83,50): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/api/stockService.ts(84,46): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/NotificationService.ts(1,17): error TS2459: Module '"sonner"' declares 'ToastOptions' locally, but it is not exported.
+src/components/StockWatchlist/StockWatchlist.tsx(31,18): error TS2307: Cannot find module 'papaparse' or its corresponding type declarations.
+src/pages/Dashboard/News.tsx(92,7): error TS2552: Cannot find name 'RecentSearchService'. Did you mean 'RecentSearches'?
