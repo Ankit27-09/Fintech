@@ -8,7 +8,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { signupSchema, signupUser } from "@/validation/userSchema";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import SocialButtons from "@/components/Auth/SocialButtons";
 import { signUp } from "@/api/authService";
 import { parseApiError } from "@/lib/apiError";
 
@@ -166,19 +165,6 @@ const SignUpForm: React.FC = () => {
                 Sign Up
               </Button>
             </form>
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-gray-300 dark:border-gray-600" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white dark:bg-gray-900 px-2 text-gray-500 dark:text-gray-400">
-                  Or continue with
-                </span>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <SocialButtons />
-            </div>
             <div className="text-center text-sm text-gray-600 dark:text-gray-400">
               Already have an account?{" "}
               <Link

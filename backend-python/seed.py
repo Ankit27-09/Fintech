@@ -47,3 +47,5 @@ for doc in docs:
 
 print("✅ Vector DB seeded successfully using Gemini.")
 print(f"Total docs in DB: {len(collection.get()['ids'])}")
+
+
