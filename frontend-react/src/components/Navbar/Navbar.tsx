@@ -94,14 +94,28 @@ const Navbar: React.FC = () => {
             </div>
           )}
 
-          {/* Logged-in summary (desktop) */}
+          {/* Logged-in actions (desktop) */}
           {isLoggedIn && (
-            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm mt-2 sm:mt-0">
-              <div className="ml-auto flex-1 sm:flex-initial">
-                <div className="flex gap-3 relative">
-                  <span className="font-bold">Logged in as: {getUserName()}</span>
-                </div>
+            <div className="hidden md:flex items-center space-x-6">
+              <div className="flex items-center space-x-3 px-3 py-1.5 rounded-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
+                <User className="h-4 w-4 text-blue-500" />
+                <span className="text-sm font-semibold truncate max-w-[150px]">
+                  {getUserName()}
+                </span>
               </div>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => {
+                  dispatch(logout());
+                  navigate("/login");
+                }}
+                className="flex items-center text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                aria-label="Sign out"
+              >
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign Out
+              </Button>
               <ModeToggle />
             </div>
           )}
