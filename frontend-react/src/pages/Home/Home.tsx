@@ -147,7 +147,6 @@ const HomePage: React.FC = () => {
                     description="Get personalized investment recommendations based on your goals."
                   />
                 </ul>
-                <Button className="mt-8 bg-blue-500 hover:bg-blue-600">Explore Dashboard Features</Button>
               </div>
               <div className="relative">
                 <div className="overflow-hidden rounded-xl border bg-background shadow-xl">
@@ -176,9 +175,6 @@ const HomePage: React.FC = () => {
               <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">Nearby Financial Services</h2>
               <p className="mt-4 text-xl text-muted-foreground">Find the nearby financial services includes cryto atm,advisors,etc.</p>
 
-            </div>
-            <div className="text-center mt-10">
-              <Link to="/map" className='text-white bg-blue-500 hover:bg-blue-600 px-5 py-2 rounded'>Explore Nearby Financial Services</Link>
             </div>
           </div>
         </section>
@@ -263,22 +259,6 @@ const HomePage: React.FC = () => {
           </div>
         </div>
       </section> */}
-
-        {/* CTA */}
-        <section className="bg-blue-500 py-16">
-          <div className="container mx-auto px-4 md:px-8 max-w-screen-lg">
-            <div className="flex flex-col items-center text-center">
-              <h2 className="text-3xl font-bold tracking-tighter text-white md:text-4xl">
-                Ready to transform your financial future?
-              </h2>
-              <p className="mt-4 text-xl text-blue-50">Join thousands of investors making smarter decisions with AI</p>
-              <Button size="lg" className="mt-8 bg-white text-blue-500 hover:bg-blue-50">
-                Get Started Now
-              </Button>
-            </div>
-          </div>
-        </section>
-
 
       </div>
     </>
